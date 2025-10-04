@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "EduRank+",
+  "version": "1.0.0",
+  "description": "Know your level before you learn. AI-powered difficulty rating for educational content.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.udemy.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EduRank+"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*",
+        "https://www.udemy.com/course/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
