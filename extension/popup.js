@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   chrome.storage.local.get({ history: [] }, (data) => {
     if (data.history && data.history.length > 0) {
       noHistoryMessage.style.display = 'none';
+      historyList.innerHTML = ''; // Clear the list first
       data.history.forEach(item => {
         const li = document.createElement('li');
         li.className = 'history-item';
@@ -14,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const badgeClass = `badge-${item.level.toLowerCase()}`;
         
         li.innerHTML = `
-          <span class="history-item-title">${item.title}</span>
+          <a href="${item.url}" target="_blank" class="history-item-title" title="${item.title}">${item.title}</a>
           <div class="history-item-details">
             <span class="badge ${badgeClass}">${item.level}</span>
             <span>(${item.confidence}%) by ${item.creator}</span>
@@ -28,13 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // "Analyze Again" button
   analyzeAgainBtn.addEventListener('click', () => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        if (tabs.length === 0) {
+            console.error("No active tab found.");
+            return;
+        }
       chrome.tabs.sendMessage(tabs[0].id, { action: "analyzeAgain" }, (response) => {
         if (chrome.runtime.lastError) {
           console.error("Could not send message:", chrome.runtime.lastError.message);
           // You could show an error in the popup here.
+          // For example, letting the user know the page might need to be reloaded.
         } else {
-          window.close();
+          // Optional: handle response from content script
+          console.log('Analysis re-triggered:', response?.status);
         }
+        window.close();
       });
     });
   });

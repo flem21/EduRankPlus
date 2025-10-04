@@ -5,18 +5,26 @@
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      width: 350px;
-      padding: 10px 20px;
+      width: 380px;
+      padding: 10px 20px 20px;
       background-color: #F5F5F5;
       color: #333;
     }
     h1 {
       font-size: 18px;
       color: #673AB7;
-      margin: 0 0 10px;
+      margin: 0 0 15px;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 15px 0 10px;
+        color: #333;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 5px;
     }
     #history-list {
       list-style: none;
@@ -37,6 +45,7 @@
       text-overflow: ellipsis;
       display: block;
       margin-bottom: 4px;
+      font-size: 14px;
     }
     .history-item-details {
       font-size: 12px;
@@ -55,6 +64,7 @@
     #actions {
       display: flex;
       gap: 10px;
+      margin-top: 15px;
     }
     button, a.button {
       flex: 1;
@@ -77,6 +87,34 @@
       background-color: #673AB7;
       color: #fff;
     }
+
+    /* Features Section */
+    #features {
+        margin-top: 20px;
+    }
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 8px 0;
+    }
+    .feature-item svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #673AB7;
+    }
+    .feature-item-text h5 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 2px;
+    }
+    .feature-item-text p {
+        font-size: 12px;
+        color: #666;
+        margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -85,14 +123,38 @@
     EduRank+
   </h1>
   
-  <h4>Recently Rated Videos</h4>
+  <h4>Recently Rated Content</h4>
   <ul id="history-list">
-    <li id="no-history">No videos rated yet.</li>
+    <li id="no-history">No content rated yet.</li>
   </ul>
 
   <div id="actions">
     <button id="analyze-again">Analyze Again</button>
-    <a href="http://localhost:9002/leaderboard" target="_blank" class="button primary">Leaderboard</a>
+  </div>
+
+  <div id="features">
+    <h4>Core Features</h4>
+    <div class="feature-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2"></path><path d="M12 12H4"></path><path d="m18 12 4-4-4-4"></path><path d="M22 8H10"></path></svg>
+      <div>
+        <h5>Smart Difficulty Classification</h5>
+        <p>Uses AI to rate content on vocabulary, topic density, and technical terms.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+       <div>
+        <h5>Real-Time In-Page Rating</h5>
+        <p>Instantly see a difficulty badge (Beginner, Intermediate, Advanced) on the page.</p>
+      </div>
+    </div>
+     <div class="feature-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"></path><path d="M2 10v6"></path><path d="M12 15a9 9 0 0 0-9-9v-1a10 10 0 0 1 10 10"></path><path d="M12 15a9 9 0 0 1 9-9v-1a10 10 0 0 0-10 10"></path></svg>
+       <div>
+        <h5>Creator & Content Insights</h5>
+        <p>Understand creator's content style and complexity over time.</p>
+      </div>
+    </div>
   </div>
 
   <script src="popup.js"></script>
