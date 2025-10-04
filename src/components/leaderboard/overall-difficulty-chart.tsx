@@ -1,10 +1,13 @@
 'use client';
 
-import { TrendingUp } from 'lucide-react';
-import { Donut, DonutChart as TremorDonutChart, Legend } from '@tremor/react';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import type { Creator } from '@/lib/types';
 import { useMemo } from 'react';
+import { Cell, Legend, Pie, PieChart, Tooltip } from 'recharts';
+import {
+  ChartContainer,
+  ChartLegendContent,
+  ChartTooltipContent,
+} from '@/components/ui/chart';
+import type { Creator } from '@/lib/types';
 
 export default function OverallDifficultyChart({ data }: { data: Creator[] }) {
   const chartData = useMemo(() => {
@@ -19,30 +22,29 @@ export default function OverallDifficultyChart({ data }: { data: Creator[] }) {
     );
 
     return [
-      { name: 'Beginner', value: totals.Beginner, color: 'hsl(var(--chart-2))' },
-      { name: 'Intermediate', value: totals.Intermediate, color: 'hsl(var(--chart-4))' },
-      { name: 'Advanced', value: totals.Advanced, color: 'hsl(var(--chart-1))' },
+      { name: 'Beginner', value: totals.Beginner, fill: 'hsl(var(--chart-2))' },
+      { name: 'Intermediate', value: totals.Intermediate, fill: 'hsl(var(--chart-4))' },
+      { name: 'Advanced', value: totals.Advanced, fill: 'hsl(var(--chart-1))' },
     ];
   }, [data]);
-  
-  const totalVideos = useMemo(() => chartData.reduce((acc, curr) => acc + curr.value, 0), [chartData]);
 
+  const totalVideos = useMemo(() => chartData.reduce((acc, curr) => acc + curr.value, 0), [chartData]);
 
   const chartConfig = {
     value: {
-      label: "Videos",
+      label: 'Videos',
     },
     Beginner: {
-      label: "Beginner",
-      color: "hsl(var(--chart-2))",
+      label: 'Beginner',
+      color: 'hsl(var(--chart-2))',
     },
     Intermediate: {
-      label: "Intermediate",
-      color: "hsl(var(--chart-4))",
+      label: 'Intermediate',
+      color: 'hsl(var(--chart-4))',
     },
     Advanced: {
-      label: "Advanced",
-      color: "hsl(var(--chart-1))",
+      label: 'Advanced',
+      color: 'hsl(var(--chart-1))',
     },
   } as const;
 
@@ -56,26 +58,16 @@ export default function OverallDifficultyChart({ data }: { data: Creator[] }) {
 
   return (
     <div className="h-60 w-full">
-        <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-        <TremorDonutChart
-          data={chartData}
-          category="value"
-          index="name"
-          colors={["Beginner", "Intermediate", "Advanced"]}
-          showAnimation
-          className="h-40"
-        >
-        <Donut
-            label={`${totalVideos.toLocaleString()} Videos`}
-            size="70%"
-            labelClassName="text-lg font-bold"
-        />
-        </TremorDonutChart>
-         <Legend
-            categories={['Beginner', 'Intermediate', 'Advanced']}
-            colors={['Beginner', 'Intermediate', 'Advanced']}
-            className="flex justify-center mt-4"
-        />
+      <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+        <PieChart>
+          <Tooltip content={<ChartTooltipContent nameKey="name" hideLabel />} />
+          <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} strokeWidth={2}>
+            {chartData.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={entry.fill} stroke={entry.fill} />
+            ))}
+          </Pie>
+          <Legend content={<ChartLegendContent />} />
+        </PieChart>
       </ChartContainer>
     </div>
   );

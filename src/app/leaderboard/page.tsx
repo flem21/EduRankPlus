@@ -3,7 +3,7 @@ import LeaderboardTable from '@/components/leaderboard/leaderboard-table';
 import OverallDifficultyChart from '@/components/leaderboard/overall-difficulty-chart';
 import TopCreatorsChart from '@/components/leaderboard/top-creators-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BarChart, DonutChart } from 'lucide-react';
+import { BarChart, PieChart } from 'lucide-react';
 
 export default function LeaderboardPage() {
   return (
@@ -18,7 +18,7 @@ export default function LeaderboardPage() {
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7 mb-8">
         <Card className="lg:col-span-3">
           <CardHeader className="flex flex-row items-center gap-2">
-             <DonutChart className="h-6 w-6 text-primary" />
+             <PieChart className="h-6 w-6 text-primary" />
             <CardTitle className="font-headline">Overall Difficulty Distribution</CardTitle>
           </CardHeader>
           <CardContent>
